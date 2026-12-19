@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZU Projects — Minecraft mods, modpacks and packs</title>
+  <meta name="description" content="Mods, modpacks and packs for Minecraft by zaeemuddin_ZU. Live project data, release history and downloads from Modrinth.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070a08">
+  <link rel="canonical" href="/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.modrinth.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.modrinth.com" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZU Projects">
+  <meta property="og:title" content="ZU Projects — Minecraft mods, modpacks and packs">
+  <meta property="og:description" content="Mods, modpacks and packs for Minecraft by zaeemuddin_ZU. Live project data, release history and downloads from Modrinth.">
+  <meta property="og:url" content="/">
+  <meta property="og:image" content="/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZU Projects — Minecraft mods, modpacks and packs">
+  <meta name="twitter:description" content="Mods, modpacks and packs for Minecraft by zaeemuddin_ZU. Live project data, release history and downloads from Modrinth.">
+  <meta name="twitter:image" content="/og-image.png">
+
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/" data-link aria-label="ZU Projects home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 3l11 6.3v13.4L16 29 5 22.700V9.300L16 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M5 9.300l11 6.400 11-6.400M16 15.700V29" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__text">ZU <span>Projects</span></span>
+      </a>
+
+      <button id="menu-toggle" class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="/#projects" data-link data-nav="project">Projects</a>
+        <a href="/#about" data-link>About</a>
+        <a href="https://modrinth.com/user/zaeemuddin_ZU" target="_blank" rel="noopener noreferrer">Modrinth Profile<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn--primary btn--small" href="/feedback" data-link data-nav="feedback">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1">
+    <noscript><p class="notice">ZU Projects needs JavaScript to load project data from Modrinth. You can also browse everything at <a href="https://modrinth.com/user/zaeemuddin_ZU">modrinth.com/user/zaeemuddin_ZU</a>.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="year"></span> ZU Projects. Project data is provided live by the <a href="https://docs.modrinth.com/api/" target="_blank" rel="noopener noreferrer">Modrinth API</a>.</p>
+      <p class="muted">Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+</body>
+</html>

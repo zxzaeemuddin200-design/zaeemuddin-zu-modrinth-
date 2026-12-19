@@ -1,0 +1,11 @@
+{
+  "name": "zu-projects",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ZU Projects — Modrinth creator hub for zaeemuddin_ZU",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node scripts/test-validate.mjs"
+  }
+}

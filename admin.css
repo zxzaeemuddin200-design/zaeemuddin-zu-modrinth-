@@ -1,0 +1,58 @@
+/* Admin dashboard additions (loaded after styles.css). */
+
+.admin main { padding-bottom: 40px; }
+.login { max-width: 420px; margin: 72px auto; }
+.login h1 { font-size: 1.7rem; margin-bottom: 8px; }
+.login .form { margin-top: 18px; }
+.admin-session { display: flex; align-items: center; gap: 12px; }
+
+.admin-toolbar { display: grid; grid-template-columns: 2fr repeat(3, 1fr) auto; gap: 10px; margin: 6px 0 16px; align-items: center; }
+.admin-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 16px; }
+.admin-summary .stat { padding: 14px 16px; }
+.admin-summary .stat__value { font-size: 1.6rem; }
+.admin-summary button.stat { text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.admin-summary button.stat:hover, .admin-summary button.stat.is-active { border-color: var(--accent); box-shadow: var(--glow); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.admin-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.admin-table th, .admin-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.admin-table th { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.admin-table tr:last-child td { border-bottom: 0; }
+.admin-table tbody tr:hover { background: var(--surface-2); }
+.row-title { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--text); text-align: left; cursor: pointer; }
+.row-title:hover { color: var(--accent); }
+.row-sub { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+.pill { display: inline-block; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-strong); white-space: nowrap; }
+.pill--pending { color: var(--warn); border-color: rgba(242, 193, 78, 0.5); }
+.pill--reviewing { color: #8fd0ff; border-color: rgba(143, 208, 255, 0.5); }
+.pill--resolved { color: var(--accent); border-color: rgba(27, 217, 106, 0.5); }
+.pill--bug { color: var(--danger); border-color: rgba(255, 123, 114, 0.5); }
+
+dialog.detail { width: min(680px, calc(100% - 24px)); max-height: calc(100vh - 32px); overflow: auto; padding: 0; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--glow); }
+dialog.detail::backdrop { background: rgba(0, 0, 0, 0.7); }
+.detail__inner { padding: 22px; display: grid; gap: 16px; }
+.detail__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.detail__head h2 { font-size: 1.3rem; overflow-wrap: anywhere; }
+.detail__body { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 0; }
+.detail__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
+.detail__meta dt { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.detail__meta dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.detail__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.detail__actions .spacer { flex: 1; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+.seg button { background: transparent; color: var(--muted); border: 0; border-right: 1px solid var(--line-strong); padding: 8px 14px; min-height: 40px; font: inherit; font-weight: 600; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed='true'] { background: rgba(27, 217, 106, 0.15); color: var(--accent); }
+
+@media (max-width: 900px) {
+  .admin-toolbar { grid-template-columns: 1fr 1fr; }
+  .admin-toolbar .field--grow { grid-column: 1 / -1; }
+  .admin-summary { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .detail__meta { grid-template-columns: minmax(0, 1fr); }
+}
+
+.admin-summary .stat > span { display: block; }
