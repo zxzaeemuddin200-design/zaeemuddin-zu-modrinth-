@@ -3,6 +3,7 @@ import { state, subscribe, loadData } from '../store.js';
 import { CONFIG } from '../config.js';
 import { formatNumber, formatDate, formatDateTime, timeAgo, typeLabel, modrinthProfileUrl } from '../format.js';
 import { setPageMeta } from '../seo.js';
+import { siteUrl } from '../router.js';
 
 const SORTS = {
   downloads: { label: 'Most downloads', compare: (a, b) => b.downloads - a.downloads },
@@ -60,7 +61,7 @@ function projectIcon(project) {
 export { projectIcon };
 
 function projectCard(project) {
-  const href = `/project/${encodeURIComponent(project.slug)}`;
+  const href = siteUrl(`/project/${encodeURIComponent(project.slug)}`);
   return h(
     'li',
     { class: 'card-wrap' },
@@ -116,7 +117,7 @@ export function renderHome(root) {
     h(
       'div',
       { class: 'btn-row' },
-      h('a', { class: 'btn btn--primary', href: '/#projects', 'data-link': true }, 'Explore Projects', icon('arrow')),
+      h('a', { class: 'btn btn--primary', href: siteUrl('/#projects'), 'data-link': true }, 'Explore Projects', icon('arrow')),
       h('a', { class: 'btn btn--ghost', href: modrinthProfileUrl(), target: '_blank', rel: 'noopener noreferrer' }, 'Modrinth Profile', icon('external')),
     ),
   );
@@ -206,7 +207,7 @@ export function renderHome(root) {
           'div',
           { class: 'btn-row' },
           h('a', { class: 'btn btn--ghost btn--small', href: modrinthProfileUrl(), target: '_blank', rel: 'noopener noreferrer' }, 'View profile on Modrinth', icon('external')),
-          h('a', { class: 'btn btn--ghost btn--small', href: '/feedback', 'data-link': true }, icon('bug'), 'Send feedback'),
+          h('a', { class: 'btn btn--ghost btn--small', href: siteUrl('/feedback'), 'data-link': true }, icon('bug'), 'Send feedback'),
         ),
       ),
     ]);

@@ -8,6 +8,7 @@ import {
 import { renderMarkdown } from '../markdown.js';
 import { setPageMeta } from '../seo.js';
 import { projectIcon } from './home.js';
+import { siteUrl } from '../router.js';
 
 const VERSIONS_PER_PAGE = 8;
 const CHIP_LIMIT = 10;
@@ -124,7 +125,7 @@ export function renderProject(root, { slug }) {
           'div',
           { class: 'btn-row btn-row--center' },
           notFound ? null : h('button', { class: 'btn btn--primary', type: 'button', onclick: load }, icon('refresh'), 'Try again'),
-          h('a', { class: 'btn btn--ghost', href: '/#projects', 'data-link': true }, icon('back'), 'All projects'),
+          h('a', { class: 'btn btn--ghost', href: siteUrl('/#projects'), 'data-link': true }, icon('back'), 'All projects'),
         ),
       }),
     );
@@ -224,7 +225,7 @@ export function renderProject(root, { slug }) {
           'div',
           { class: 'btn-row' },
           h('a', { class: 'btn btn--primary', href: modrinthProjectUrl(project), target: '_blank', rel: 'noopener noreferrer' }, 'View on Modrinth', icon('external')),
-          h('a', { class: 'btn btn--ghost', href: `/feedback?project=${encodeURIComponent(project.slug)}`, 'data-link': true }, icon('bug'), 'Report a bug / give feedback'),
+          h('a', { class: 'btn btn--ghost', href: siteUrl(`/feedback?project=${encodeURIComponent(project.slug)}`), 'data-link': true }, icon('bug'), 'Report a bug / give feedback'),
         ),
       ),
     );
@@ -290,7 +291,7 @@ export function renderProject(root, { slug }) {
     );
 
     appendChildren(root, [
-      h('nav', { class: 'breadcrumb', 'aria-label': 'Breadcrumb' }, h('a', { href: '/#projects', 'data-link': true }, icon('back'), 'All projects')),
+      h('nav', { class: 'breadcrumb', 'aria-label': 'Breadcrumb' }, h('a', { href: siteUrl('/#projects'), 'data-link': true }, icon('back'), 'All projects')),
       stale ? h('p', { class: 'notice is-warning', role: 'status', text: 'Modrinth could not be reached, so saved data is being shown.' }) : null,
       header,
       h('div', { class: 'project-layout' }, h('div', { class: 'project-main' }, about, versionsSection), sidebar),

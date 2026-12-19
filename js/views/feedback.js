@@ -2,6 +2,7 @@ import { h, clear, icon } from '../dom.js';
 import { CONFIG, feedbackEndpoint } from '../config.js';
 import { state, subscribe, loadData } from '../store.js';
 import { setPageMeta } from '../seo.js';
+import { siteUrl } from '../router.js';
 
 export const CATEGORIES = [
   ['bug', 'Bug report'],
@@ -105,7 +106,7 @@ export function renderFeedback(root) {
 
   const panel = h('div', { class: 'panel panel--form' }, notice, form);
   root.append(
-    h('nav', { class: 'breadcrumb', 'aria-label': 'Breadcrumb' }, h('a', { href: '/', 'data-link': true }, icon('back'), 'Home')),
+    h('nav', { class: 'breadcrumb', 'aria-label': 'Breadcrumb' }, h('a', { href: siteUrl('/'), 'data-link': true }, icon('back'), 'Home')),
     h('header', { class: 'page-head' },
       h('h1', { tabindex: '-1', text: 'Feedback & bug reports' }),
       h('p', { class: 'lead', text: 'Found a bug, missing a feature or have an idea? Tell me about it. Reports are stored privately and reviewed by the creator.' }),
@@ -173,7 +174,7 @@ export function renderFeedback(root) {
       h('div', { class: 'state state--success' }, icon('check', 'icon icon--lg'), h('h2', { tabindex: '-1', text: 'Thank you! Your feedback was sent.' }), h('p', { text: 'It has been saved and will be reviewed soon.' }),
         h('div', { class: 'btn-row btn-row--center' },
           h('button', { class: 'btn btn--primary', type: 'button', onclick: () => location.reload() }, 'Send another'),
-          h('a', { class: 'btn btn--ghost', href: '/', 'data-link': true }, 'Back to projects'))),
+          h('a', { class: 'btn btn--ghost', href: siteUrl('/'), 'data-link': true }, 'Back to projects'))),
     );
     panel.querySelector('h2').focus();
   }
